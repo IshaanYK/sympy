@@ -58,9 +58,19 @@ def test_exponentiation():
 
 def test_comapre_not_instance():
     w = OmegaPower(omega + 1, 1)
+    a = OmegaPower(1, 1)
+    b = OmegaPower(0, 5)
+    assert a >= b
+    assert a > b
+    assert not (a <= b)
+    assert b <= b
+    assert b >= b
+    assert not (b > b)
+    assert not (b < b)
     assert(not (w is None))
     assert(not (w < 5))
     raises(TypeError, lambda: w < 6.66)
+    raises(TypeError, lambda: w >= 6.66)
 
 def test_is_successort():
     w = Ordinal(OmegaPower(5, 1))

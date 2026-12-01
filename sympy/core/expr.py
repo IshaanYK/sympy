@@ -572,11 +572,11 @@ class Expr(Basic, EvalfMixin):
 
         >>> from sympy import sqrt
         >>> from sympy.abc import x, y
-        >>> x._random()                         # doctest: +SKIP
+        >>> x._random()
         0.0392918155679172 + 0.916050214307199*I
-        >>> x._random(2)                        # doctest: +SKIP
+        >>> x._random(2)
         -0.77 - 0.87*I
-        >>> (x + y/2)._random(2)                # doctest: +SKIP
+        >>> (x + y/2)._random(2)
         -0.57 + 0.16*I
         >>> sqrt(2)._random(2)
         1.4

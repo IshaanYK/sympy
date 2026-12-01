@@ -53,6 +53,15 @@ class OmegaPower(Basic):
         else:
             return bool(self.exp < other.exp)
 
+    def __le__(self, other: OmegaPower | Integer | int) -> bool:
+        return (self == other or self < other)
+
+    def __gt__(self, other: OmegaPower | Integer | int) -> bool:
+        return not self <= other
+
+    def __ge__(self, other: OmegaPower | Integer | int) -> bool:
+        return not self < other
+
 
 class Ordinal(Basic):
     """
