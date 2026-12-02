@@ -82,10 +82,9 @@ class ParametricIntegral(Basic):
             result = integrate(integrand, (parameter, lower, upper))
 
         elif parametricregion.dimensions == 2:
-            u, v = cls._bounds_case(parametricregion.parameters, parametricregion.limits)
-
-            r_u = diff(r, u)
-            r_v = diff(r, v)
+            u_norm, v_norm = parametricregion.parameters[:2]
+            r_u = diff(r, u_norm)
+            r_v = diff(r, v_norm)
             normal_vector = simplify(r_u.cross(r_v))
 
             if isinstance(parametricfield, Vector):
@@ -95,6 +94,7 @@ class ParametricIntegral(Basic):
 
             integrand = simplify(integrand)
 
+            u, v = cls._bounds_case(parametricregion.parameters, parametricregion.limits)
             lower_u, upper_u = parametricregion.limits[u][0], parametricregion.limits[u][1]
             lower_v, upper_v = parametricregion.limits[v][0], parametricregion.limits[v][1]
 
