@@ -34,9 +34,7 @@ class OmegaPower(Basic):
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, OmegaPower):
-            if not isinstance(other, (Integer, int)):
-                return NotImplemented
-            other = OmegaPower(0, other)
+            return NotImplemented
         return self.args == other.args
 
     def __hash__(self) -> int:
@@ -129,9 +127,7 @@ class Ordinal(Basic):
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Ordinal):
-            if not isinstance(other, (Integer, int)):
-                return NotImplemented
-            other = Ordinal.convert(other)
+            return NotImplemented
 
         return self.terms == other.terms
 
@@ -249,7 +245,7 @@ class Ordinal(Basic):
                             )
                         )
             new_degree = Ordinal(*exponent_terms)
-            if finite_part == ord0:
+            if finite_part == 0:
                 mult: Integer = S.One
             else:
                 mult = cast(Integer, self.leading_term.mult ** finite_part)

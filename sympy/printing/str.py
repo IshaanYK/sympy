@@ -466,12 +466,13 @@ class StrPrinter(Printer):
         return "w"
 
     def _print_OmegaPower(self, expr):
+        from sympy.sets.ordinals import Ordinal, ord0
         exp, mul = expr.args
-        if exp == 0:
+        if exp == ord0:
             return f"{mul}"
 
         output_str = ""
-        if exp == 1:
+        if exp == Ordinal.convert(1):
             output_str += "w"
         elif len(exp.terms) > 1 or exp.is_limit_ordinal:
             output_str += f"w**({self._print(exp)})"

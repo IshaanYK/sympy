@@ -916,8 +916,14 @@ def test_sympy__sets__ordinals__OrdinalOmega():
     assert _test_args(OrdinalOmega())
 
 def test_sympy__sets__ordinals__OrdinalZero():
-    from sympy.sets.ordinals import OrdinalZero
+    from sympy.core.numbers import Integer
+    from sympy.sets.ordinals import OrdinalZero, OmegaPower, ord0
     assert _test_args(OrdinalZero())
+    assert ord0 != 0
+    assert ord0 != S.Zero
+    assert ord0 != Integer(0)
+    assert OmegaPower(0, 1) != 1
+    assert OmegaPower(0, 1) != Integer(1)
 
 
 def test_sympy__sets__powerset__PowerSet():

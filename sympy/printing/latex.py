@@ -2601,16 +2601,18 @@ class LatexPrinter(Printer):
         return r"\omega"
 
     def _print_OmegaPower(self, expr):
+        from sympy.sets.ordinals import Ordinal, ord0
         exp, mul = expr.args
-        if exp == 0:
+        if exp == ord0:
             return f"{mul}"
+        one = Ordinal.convert(1)
         if mul != 1:
-            if exp != 1:
+            if exp != one:
                 return r"\omega^{{{}}} {}".format(self._print(exp), mul)
             else:
                 return r"\omega {}".format(mul)
         else:
-            if exp != 1:
+            if exp != one:
                 return r"\omega^{{{}}}".format(self._print(exp))
             else:
                 return r"\omega"

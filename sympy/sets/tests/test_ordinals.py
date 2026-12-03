@@ -80,3 +80,17 @@ def test_ordinal_canonical():
 def test_31288_f10():
     if omega == 1 + omega:
         assert hash(omega) == hash(1 + omega)
+
+def test_no_integer_equality():
+    from sympy.core.numbers import Integer
+    from sympy.core.singleton import S
+    assert ord0 != 0
+    assert 0 != ord0
+    assert ord0 != S.Zero
+    assert S.Zero != ord0
+    assert Ordinal.convert(1) != 1
+    assert 1 != Ordinal.convert(1)
+    assert Ordinal.convert(2) != Integer(2)
+    assert OmegaPower(0, 1) != 1
+    assert 1 != OmegaPower(0, 1)
+    assert OmegaPower(0, 2) != Integer(2)
