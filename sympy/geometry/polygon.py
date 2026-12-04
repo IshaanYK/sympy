@@ -212,6 +212,45 @@ class Polygon(GeometrySet):
             area += x1*y2 - x2*y1
         return simplify(area) / 2
 
+    def arbitrary_point(self, parameter='t', by_side=False):
+        """Return a parameterized point on the polygon.
+
+        Parameters
+        ==========
+
+        parameter : str or Symbol, optional
+            Default value is ``'t'``.
+        by_side : bool, optional
+            If ``False`` (default), parameterize by fraction of total
+            perimeter. If ``True``, parameterize directly across each side
+            using ``Mod(t, len(self.sides))``.
+
+        """
+        from sympy.functions.elementary.integers import Mod
+
+        t = _symbol(parameter, real=True)
+        if t.name in (f.name for f in self.free_symbols):
+            raise ValueError('Symbol %s already appears in object and cannot be used as a dummy variable.' % t.name)
+        if not by_side:
+            perim = self.perimeter
+            args = []
+            cum = S.Zero
+            for s in self.sides:
+                l = s.length / perim
+                ap = s.arbitrary_point(t)
+                pt = ap.subs(t, (t - cum) / l)
+                args.append((pt, t <= cum + l))
+                cum += l
+            return Piecewise(*args, (self.vertices[0], True))
+
+        args = []
+        n = len(self.sides)
+        x = Mod(t, n)
+        for i, s in enumerate(self.sides):
+            pt = s.arbitrary_point(t).subs(t, t - i)
+            args.append((pt, And(i <= x, x < i + 1)))
+        return Piecewise(*args)
+
     @staticmethod
     def _is_clockwise(a, b, c):
         """Return True/False for cw/ccw orientation.

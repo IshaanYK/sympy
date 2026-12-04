@@ -130,6 +130,8 @@ def test_polygon():
     assert Point(0, 1) in p5
     assert p5.arbitrary_point('t').subs(Symbol('t', real=True), 0) == \
         Point(0, 0)
+    t_sym = Symbol('t', real=True)
+    assert Polygon(Point2D(0, 0), Point2D(0, 1), Point2D(1, 1), Point2D(3, 0)).arbitrary_point('t', by_side=True).subs(t_sym, Rational(3, 2)) == Point2D(S.Half, 1)
     raises(ValueError, lambda: Polygon(
         Point(x, 0), Point(0, y), Point(x, y)).arbitrary_point('x'))
     assert p6.intersection(r) == [Point(-9, Rational(-84, 13)), Point(-9, Rational(33, 5))]
