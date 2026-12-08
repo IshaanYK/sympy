@@ -280,6 +280,16 @@ def test_issue_13354():
     assert ascii_vpretty(z) == expected
 
 
+def test_codeprinter_order_by_var():
+    from sympy.printing.codeprinter import CodePrinter
+    s, p = symbols('s p')
+    printer = CodePrinter()
+    expr = p**2 + s**2 + s + 10
+    ordered_expr = printer._order_by_var(expr, s)
+    assert ordered_expr.args[0] == s**2
+    assert ordered_expr.args[1] == s
+
+
 def test_vector_derivative_printing():
     # First order
     v = omega.diff() * N.x

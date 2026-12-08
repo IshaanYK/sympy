@@ -126,6 +126,19 @@ class CodePrinter(StrPrinter):
         return expr.replace(re, lambda arg: arg if isinstance(
             arg, UnevaluatedExpr) and arg.args[0].is_real else re(arg))
 
+    def _order_by_var(self, expr, var=None):
+        if var is None or not expr.is_Add:
+            return expr
+        terms = sorted(
+            expr.args,
+            key=lambda term: (
+                0 if term.has(var) else 1,
+                -term.as_coeff_exponent(var)[1] if term.has(var) else 0,
+                default_sort_key(term),
+            ),
+        )
+        return Add(*terms, evaluate=False)
+
     def doprint(self, expr, assign_to=None):
         """
         Print the expression as code.
