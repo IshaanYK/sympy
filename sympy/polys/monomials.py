@@ -177,7 +177,7 @@ def monomial_count(V, N):
 
     """
     from sympy.functions.combinatorial.factorials import factorial
-    return factorial(V + N) / factorial(V) / factorial(N)
+    return factorial(V + N) // (factorial(V) * factorial(N))
 
 def monomial_mul(A, B):
     """

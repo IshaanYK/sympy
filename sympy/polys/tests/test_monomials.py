@@ -178,6 +178,7 @@ def test_monomials():
 def test_monomial_count():
     assert monomial_count(2, 2) == 6
     assert monomial_count(2, 3) == 10
+    assert monomial_count(5, 4) == 126
 
 def test_monomial_mul():
     assert monomial_mul((3, 4, 1), (1, 2, 0)) == (4, 6, 1)
