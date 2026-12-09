@@ -333,6 +333,20 @@ def test_issue_21047():
         S.Half - sqrt(2*sqrt(2) + 5)/2, S.Half + sqrt(2*sqrt(2) + 5)/2)
 
 
+def test_issue_13961():
+    ax, bx, cx, gx, jx, lx, mx, nx = symbols('ax bx cx gx jx lx mx nx')
+    V = (ax, bx, cx, gx, jx, lx, mx, nx, q)
+    S_eqs = (
+        ax*q - lx*q - mx,
+        ax - gx*q - lx,
+        bx*q**2 + cx*q - jx*q - nx,
+        q*(-ax*q + lx*q + mx),
+        q*(-ax + gx*q + lx),
+    )
+    sol = nonlinsolve(S_eqs, *V)
+    assert isinstance(sol, FiniteSet)
+
+
 def test_is_function_class_equation():
     assert _is_function_class_equation(TrigonometricFunction,
                                        tan(x), x) is True
