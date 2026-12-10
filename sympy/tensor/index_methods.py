@@ -45,7 +45,7 @@ def _unique_and_repeated(inds):
 
 def _remove_repeated(inds):
     """
-    Removes repeated objects from sequences
+    Remove repeated objects from sequences
 
     Returns a set of the unique objects and a tuple of all that have been
     removed.

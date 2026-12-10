@@ -37,6 +37,7 @@ def test_get_indices_mul():
     i, j = Idx('i'), Idx('j')
     assert get_indices(x[j]*y[i]) == ({i, j}, {})
     assert get_indices(x[i]*y[j]) == ({i, j}, {})
+    assert get_indices(x[i]*y[i]) == (set(), {})
 
 
 def test_get_indices_exceptions():
