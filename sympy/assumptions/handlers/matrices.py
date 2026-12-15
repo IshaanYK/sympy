@@ -146,11 +146,21 @@ def _(expr, assumptions):
 
 @InvertiblePredicate.register(ZeroMatrix)
 def _(expr, assumptions):
+    if expr.shape == (0, 0):
+        return True
+    m, n = expr.shape
+    if m.is_zero or n.is_zero:
+        return None
     return False
 
 @InvertiblePredicate.register(OneMatrix)
 def _(expr, assumptions):
-    return expr.shape[0] == 1 and expr.shape[1] == 1
+    if expr.shape in ((0, 0), (1, 1)):
+        return True
+    m, n = expr.shape
+    if m.is_zero or n.is_zero:
+        return None
+    return False
 
 @InvertiblePredicate.register_many(Transpose, Adjoint, Conjugate)
 def _(expr, assumptions):

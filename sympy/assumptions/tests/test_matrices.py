@@ -33,8 +33,11 @@ def test_invertible():
     assert _ask_recursive(Q.invertible(X.adjoint()), Q.invertible(X)) is True
     assert _ask_recursive(Q.invertible(X.conjugate()), Q.invertible(X)) is True
     assert _ask_recursive(Q.invertible(X.I)) is True
+    assert _ask_recursive(Q.invertible(Identity(0))) is True
     assert _ask_recursive(Q.invertible(Identity(3))) is True
+    assert _ask_recursive(Q.invertible(ZeroMatrix(0, 0))) is True
     assert _ask_recursive(Q.invertible(ZeroMatrix(3, 3))) is False
+    assert _ask_recursive(Q.invertible(OneMatrix(0, 0))) is True
     assert _ask_recursive(Q.invertible(OneMatrix(1, 1))) is True
     assert _ask_recursive(Q.invertible(OneMatrix(3, 3))) is False
     assert ask(Q.invertible(X), Q.fullrank(X) & Q.square(X)) is True
