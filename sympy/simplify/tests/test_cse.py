@@ -755,6 +755,17 @@ def test_issue_12070():
                  count_ops(red))
 
 
+def test_issue_28617_cse_matrix_expr():
+    X = MatrixSymbol("X", 3, 3)
+    a = MatrixSymbol("a", 3, 1)
+    expr = a.T * a
+    subst, reduced = cse([expr, sqrt(expr)])
+    assert len(subst) == 1
+    assert reduced[0] == subst[0][0]
+    assert reduced[1] == sqrt(subst[0][0])
+    assert X not in expr.free_symbols
+
+
 def test_issue_13000():
     eq = x/(-4*x**2 + y**2)
     cse_eq = cse(eq)[1][0]
