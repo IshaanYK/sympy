@@ -990,6 +990,7 @@ def test_primepi():
                12, 12, 12, 12, 13, 13, 14, 14, 14, 14, 15, 15, 15, 15]
     for n, val in enumerate(A000720, 1):
         assert primepi(n) == primepi(n + 0.5) == val
+    assert primepi(100) == 25
 
 
 def test__nT():

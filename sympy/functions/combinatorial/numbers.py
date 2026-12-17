@@ -2388,6 +2388,7 @@ class primepi(DefinedFunction):
     See Also
     ========
 
+    sympy.ntheory.generate.primepi : Evaluate primepi(n) directly in ntheory
     sympy.ntheory.primetest.isprime : Test if n is prime
     sympy.ntheory.generate.primerange : Generate all primes in a given range
     sympy.ntheory.generate.prime : Return the nth prime
