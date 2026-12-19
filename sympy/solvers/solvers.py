@@ -112,6 +112,7 @@ def recast_to_symbols(eqs, symbols):
 
 
 def _ispow(e):
+    return getattr(e, 'is_Pow', False)
     """Return True if e is a Pow or is exp."""
     return isinstance(e, Expr) and (e.is_Pow or isinstance(e, exp))
 

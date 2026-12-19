@@ -189,6 +189,14 @@ def test_issue_18138():
         assert not diop_simplify(eq.xreplace(dict(zip(v, sol))))
 
 
+def test_issue_22379():
+    eq = -118*w + 989*x + 918*y - 512*z
+    sols = diophantine(eq, syms=(w, x, y, z))
+    assert len(sols) == 1
+    sol = next(iter(sols))
+    assert not diop_simplify(eq.xreplace(dict(zip((w, x, y, z), sol))))
+
+
 @slow
 def test_quadratic_non_perfect_slow():
     assert check_solutions(8*x**2 + 10*x*y - 2*y**2 - 32*x - 13*y - 23)
