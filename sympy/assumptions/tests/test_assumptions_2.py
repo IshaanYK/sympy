@@ -48,3 +48,12 @@ def test_ask_single_fact():
     assert _ask_single_fact(Q.zero, CNF.from_prop(~Q.even)) is False
 
     assert _ask_single_fact(Q.zero, CNF.from_prop(~Q.even & Q.real)) is False
+
+
+def test_assumptions_wrapper_basic():
+    from sympy import Symbol
+    from sympy.assumptions.wrapper import AssumptionsWrapper
+
+    a = Symbol('a', positive=True)
+    assert AssumptionsWrapper(a, Q.even(a)).is_integer is True
+    assert AssumptionsWrapper(a) is a

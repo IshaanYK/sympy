@@ -12,6 +12,13 @@ Old assumption is fast, while new assumptions can freely take local facts.
 In general, old assumption is used in evaluation method and new assumption
 is used in refinement method.
 
+.. warning::
+   The new assumptions system (``sympy/assumptions``, including ``Q``,
+   ``ask``, and ``AssumptionsWrapper``) is slower and more bug-prone than
+   the old assumptions system, and backwards-compatibility guarantees may
+   limit fixes. Avoid depending on it in external or core code where the
+   old assumptions system suffices.
+
 In most cases, both evaluation and refinement follow the same process, and
 the only difference is which assumption system is used. This module provides
 ``is_[...]()`` functions and ``AssumptionsWrapper()`` class which allows
