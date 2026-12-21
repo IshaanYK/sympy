@@ -10,7 +10,7 @@ from sympy.functions.elementary.complexes import (conjugate, polar_lift)
 from sympy.functions.elementary.exponential import (exp, exp_polar, log)
 from sympy.functions.elementary.hyperbolic import (cosh, sinh)
 from sympy.functions.elementary.miscellaneous import sqrt
-from sympy.functions.elementary.trigonometric import (cos, sin)
+from sympy.functions.elementary.trigonometric import (cos, cot, csc, sin)
 from sympy.functions.special.bessel import (besseli, besselj, besselk, bessely, hankel1, hankel2, hn1, hn2, jn, jn_zeros, yn)
 from sympy.functions.special.gamma_functions import (gamma, uppergamma)
 from sympy.functions.special.hyper import hyper
@@ -209,6 +209,16 @@ def test_besselk_frac_order_series():
         - sqrt(pi/2)*x + O(x**2)
     assert besselk(-S(1)/2, x).series(x) == besselk(S(1)/2, x).series(x)
     assert besselk(-S(7)/6, x).series(x) == besselk(S(7)/6, x).series(x)
+
+
+def test_besseli_rewrite_bessely():
+    assert besseli(1, 2).rewrite(bessely) == besseli(1, 2)
+    assert besseli(x, z).rewrite(bessely) == besseli(x, z)
+    nu = Symbol('nu', integer=False)
+    assert besseli(nu, z).rewrite(bessely) == (
+        -cot(pi*nu)*bessely(nu, z*polar_lift(I))
+        + csc(pi*nu)*bessely(-nu, z*polar_lift(I))
+    )*exp(-I*pi*nu/2)
 
 
 def test_diff():
