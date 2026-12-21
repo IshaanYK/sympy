@@ -392,6 +392,13 @@ def test_issue_3788():
     assert integrate(1/(1 + x**2), x) == atan(x)
 
 
+def test_heurisch_no_duplicate_coeffs_on_retry():
+    from sympy.integrals.heurisch import heurisch
+    res = heurisch(1/(x**2 - 2), x)
+    assert res is not None
+    assert simplify(res.diff(x) - 1/(x**2 - 2)) == 0
+
+
 def test_issue_3952():
     f = sin(x)
     assert integrate(f, x) == -cos(x)
