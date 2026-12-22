@@ -72,6 +72,8 @@ def test_zero_positive():
 
     assert satask(Q.positive(pi*x*y + 1), Q.positive(x) & Q.positive(y)) is True
     assert satask(Q.positive(pi*x*y - 5), Q.positive(x) & Q.positive(y)) is None
+    assert satask(Q.nonnegative(x + y), Q.nonnegative(x) & Q.nonnegative(y)) is True
+    assert satask(Q.nonpositive(x + y), Q.nonpositive(x) & Q.nonpositive(y)) is True
 
 
 def test_zero_pow():

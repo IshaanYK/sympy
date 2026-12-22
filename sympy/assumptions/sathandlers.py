@@ -217,6 +217,8 @@ def _(expr):
 def _(expr):
     return [allargs(x, Q.positive(x), expr) >> Q.positive(expr),
             allargs(x, Q.negative(x), expr) >> Q.negative(expr),
+            allargs(x, Q.nonnegative(x), expr) >> Q.nonnegative(expr),
+            allargs(x, Q.nonpositive(x), expr) >> Q.nonpositive(expr),
             allargs(x, Q.real(x), expr) >> Q.real(expr),
             allargs(x, Q.rational(x), expr) >> Q.rational(expr),
             allargs(x, Q.integer(x), expr) >> Q.integer(expr),
