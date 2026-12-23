@@ -177,7 +177,7 @@ def sdm_from_dict(d, O):
     >>> sdm_from_dict(dic, lex)
     [((1, 1, 0), 1), ((1, 0, 0), 2)]
     """
-    return sdm_strip(sdm_sort(list(d.items()), O))
+    return sdm_strip(sdm_sort([(m, c) for m, c in d.items() if c], O))
 
 
 def sdm_sort(f, O):
