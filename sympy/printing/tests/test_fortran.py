@@ -222,6 +222,11 @@ def test_user_functions():
     x = symbols('x')
     assert fcode(sin(x), user_functions={"sin": "zsin"}) == "      zsin(x)"
     x = symbols('x')
+
+
+def test_fcode_multiline_expr():
+    x, y = symbols('x y')
+    assert fcode(x + y, source_format='free') == 'x + y'
     assert fcode(
         gamma(x), user_functions={"gamma": "mygamma"}) == "      mygamma(x)"
     g = Function('g')
