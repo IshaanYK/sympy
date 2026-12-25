@@ -857,6 +857,14 @@ def test_slicing():
     assert m2[:, -1] == Matrix(4, 1, [3, 7, 11, 15])
     assert m2[-2:, :] == Matrix([[8, 9, 10, 11], [12, 13, 14, 15]])
 
+    from sympy.matrices.matrices import _expand_ellipsis
+    assert _expand_ellipsis(Ellipsis, ndim=2) == (slice(None), slice(None))
+    assert _expand_ellipsis((0, Ellipsis), ndim=2) == (0, slice(None))
+    assert _expand_ellipsis((Ellipsis, -1), ndim=2) == (slice(None), -1)
+    assert _expand_ellipsis((0, 1, Ellipsis), ndim=2) == (0, 1)
+    raises(IndexError, lambda: _expand_ellipsis((Ellipsis, Ellipsis), ndim=2))
+    raises(IndexError, lambda: _expand_ellipsis((0, 1, 2, Ellipsis), ndim=2))
+
 
 def test_submatrix_assignment():
     m = zeros(4)

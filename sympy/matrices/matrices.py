@@ -685,3 +685,20 @@ class MatrixDeprecated(MatrixCommon):
     def permuteFwd(self, perm):
         """Permute the rows of the matrix with the given permutation."""
         return self.permute_rows(perm, direction='forward')
+
+
+def _expand_ellipsis(key, ndim=2):
+    """Expand a single Ellipsis in a slicing key for a matrix of `ndim` axes."""
+    if not isinstance(key, tuple):
+        key = (key,)
+    ellipses = [i for i, item in enumerate(key) if item is Ellipsis]
+    if len(ellipses) > 1:
+        raise IndexError("an index can only have a single ellipsis ('...')")
+    if not ellipses:
+        return key
+    pos = ellipses[0]
+    missing = max(0, ndim - (len(key) - 1))
+    expanded = key[:pos] + (slice(None),) * missing + key[pos + 1:]
+    if len(expanded) > ndim:
+        raise IndexError("too many indices for matrix")
+    return expanded
