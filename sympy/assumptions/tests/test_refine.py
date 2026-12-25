@@ -199,6 +199,8 @@ def test_arg():
     x = Symbol('x', complex = True)
     assert refine(arg(x), Q.positive(x)) == 0
     assert refine(arg(x), Q.negative(x)) == pi
+    assert refine(Abs(x + 1), Q.negative(x) & Q.real(x)) == Abs(x + 1)
+    assert refine(Abs(x - 1), Q.negative(x) & Q.real(x)) == 1 - x
 
 def test_func_args():
     class MyClass(Expr):

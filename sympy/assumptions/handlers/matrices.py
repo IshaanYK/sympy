@@ -63,7 +63,7 @@ def _(expr, assumptions):
     if not int_exp:
         return None
     non_negative = _ask_recursive(~Q.negative(exp), assumptions)
-    if (non_negative or non_negative == False
+    if non_negative or (non_negative is False
                         and _ask_recursive(Q.invertible(base), assumptions)):
         return _ask_recursive(Q.symmetric(base), assumptions)
     return None
