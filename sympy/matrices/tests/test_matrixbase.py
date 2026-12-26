@@ -219,6 +219,12 @@ def test_vstack():
     raises(ShapeError, lambda: m.vstack(m, m2))
     assert Matrix.vstack() == Matrix()
 
+    for mat_cls in (Matrix, ImmutableMatrix):
+        B = mat_cls([[3, 4]])
+        M = Matrix.vstack(eye(2), B)
+        M[2, 0] = 100
+        assert B == mat_cls([[3, 4]])
+
 
 def test_has():
     A = Matrix(((x, y), (2, 3)))

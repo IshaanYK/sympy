@@ -286,6 +286,11 @@ class RepMatrix(MatrixBase):
     def copy(self):
         return self._fromrep(self._rep.copy())
 
+    @classmethod
+    def vstack(cls, *args):
+        args = [arg._fromrep(arg._rep.copy()) if isinstance(arg, RepMatrix) else arg for arg in args]
+        return super().vstack(*args)
+
     @property
     def kind(self) -> MatrixKind:
         domain = self._rep.domain
