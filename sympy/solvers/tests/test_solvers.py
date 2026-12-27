@@ -219,6 +219,9 @@ def test_solve_args():
     assert solve([Eq(x, 0), x+1<2]) == Eq(x, 0)
     assert solve([Eq(x, x), Eq(x, x+1)], x) == []
     assert solve(True, x) == []
+    xr = Symbol('xr', real=True)
+    yi = Symbol('yi', imaginary=True)
+    assert solve(xr + yi, xr) == []
     assert solve([x - 1, False], [x], set=True) == ([], set())
     assert solve([-y*(x + y - 1)/2, (y - 1)/x/y + 1/y],
         set=True, check=False) == ([x, y], {(1 - y, y), (x, 0)})

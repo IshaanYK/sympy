@@ -92,6 +92,11 @@ def recast_to_symbols(eqs, symbols):
     """
     if not iterable(eqs) and iterable(symbols):
         raise ValueError('Both eqs and symbols must be iterable')
+    for eq in eqs:
+        if isinstance(eq, Expr):
+            for s in symbols:
+                if isinstance(s, Symbol) and _has_conflicting_real_imag(eq, s):
+                    return [], [], {}
     orig = list(symbols)
     symbols = list(ordered(symbols))
     swap_sym = {}
@@ -129,6 +134,17 @@ def _simple_dens(f, symbols):
             d = d.base
         dens.add(d)
     return dens
+
+
+def _has_conflicting_real_imag(expr, symbol):
+    if not symbol.is_real:
+        return False
+    if isinstance(expr, Add):
+        has_real = any(arg.is_real is True and symbol not in arg.free_symbols for arg in expr.args)
+        has_imag = any(arg.is_imaginary is True and symbol not in arg.free_symbols for arg in expr.args)
+        if has_real and has_imag:
+            return True
+    return False
 
 
 def denoms(eq, *symbols):
