@@ -313,6 +313,14 @@ def _implicit_application(tokens: list[TOKEN | AppliedFunction], local_dict: DIC
     return result
 
 
+_MAX_EXPONENT_BITS = 1_000_000
+
+
+def _check_exponent_bound(exp_val: int, max_bits: int = _MAX_EXPONENT_BITS) -> None:
+    if abs(exp_val).bit_length() > max_bits:
+        raise ValueError(f"Exponent size exceeds limit of {max_bits} bits")
+
+
 def function_exponentiation(tokens: list[TOKEN], local_dict: DICT, global_dict: DICT):
     """Allows functions to be exponentiated, e.g. ``cos**2(x)``.
 

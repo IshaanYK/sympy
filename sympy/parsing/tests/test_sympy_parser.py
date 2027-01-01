@@ -220,6 +220,14 @@ def test_issue_10773():
         assert parse_expr(text, evaluate=False) == parse_expr(result, evaluate=False)
 
 
+def test_issue_32196_exponent_bound():
+    from sympy.parsing.sympy_parser import _check_exponent_bound
+    assert parse_expr('2+3') == 5
+    assert parse_expr('2**10') == 1024
+    _check_exponent_bound(1024)
+    raises(ValueError, lambda: _check_exponent_bound(1 << 2_000_000))
+
+
 def test_split_symbols():
     transformations = standard_transformations + \
                       (split_symbols, implicit_multiplication,)
