@@ -257,7 +257,7 @@ def extract_pred_from_old_assum(all_exprs):
         if isinstance(expr, Mul) and any(arg.is_real is not True for arg in expr.args):
             raise UnhandledInput(f"LRASolver: {expr} must be real")
 
-        if expr.is_integer == True and expr.is_zero != True:
+        if expr.is_integer is True and expr.is_zero is not True:
             raise UnhandledInput(f"LRASolver: {expr} is an integer")
         if expr.is_integer == False:
             raise UnhandledInput(f"LRASolver: {expr} can't be an integer")

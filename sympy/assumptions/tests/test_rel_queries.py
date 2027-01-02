@@ -88,6 +88,7 @@ def test_rel_queries():
 def test_unhandled_queries():
     X = MatrixSymbol("X", 2, 2)
     assert ask(Q.lt(X, 2) & Q.gt(X, 3)) is None
+    assert ask(Q.eq(x, 1) | Q.eq(y, -1), Q.integer(x) & Q.integer(y)) is None
 
 
 def test_all_pred():
