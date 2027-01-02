@@ -360,6 +360,12 @@ def test_issue_9954():
     assert isolve(x**2 < 0, x, relational=True) == S.EmptySet.as_relational(x)
 
 
+def test_issue_32241():
+    xr = Symbol('x', real=True)
+    assert solveset(xr**Rational(1, 3) + 1 > 0, xr, S.Reals) == Interval(0, oo)
+    assert solveset(xr**Rational(1, 5) + 1 > 0, xr, S.Reals) == Interval(0, oo)
+
+
 @XFAIL
 def test_slow_general_univariate():
     r = rootof(x**5 - x**2 + 1, 0)

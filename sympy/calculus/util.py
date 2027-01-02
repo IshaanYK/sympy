@@ -115,7 +115,7 @@ def continuous_domain(f, symbol, domain):
         if not isinstance(atom, Pow):
             continue
         den = atom.exp.as_numer_denom()[1]
-        if atom.exp.is_rational and den.is_odd:
+        if atom.exp.is_rational and den.is_odd and atom.exp.is_integer:
             pass    # 0**negative handled by singularities()
         else:
             constraint = solve_univariate_inequality(atom.base >= 0,
